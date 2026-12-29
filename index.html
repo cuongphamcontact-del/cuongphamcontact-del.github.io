@@ -251,6 +251,26 @@
   .logo-chip { height: 78px; min-width: 156px; padding: 0 30px; display: inline-flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; flex-shrink: 0; transition: transform .25s, box-shadow .25s; }
   .logo-chip img { max-height: 42px; max-width: 128px; width: auto; object-fit: contain; }
   .logo-chip:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(18,18,18,0.1); }
+
+  .method-grid, .services-grid { perspective: 1100px; }
+  .method-card, .service-card { transform-style: preserve-3d; }
+  .tmarq.cream { background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .tmarq.cream .tmarq-row .t { color: var(--ink); }
+  .tmarq.rev .tmarq-row { animation-direction: reverse; animation-duration: 38s; }
+
+  /* ===== stronger 3D ===== */
+  [data-split] { perspective: 760px; }
+  [data-split] .w { transform: translateY(0.35em) rotateX(-58deg); transform-origin: 50% 100%; }
+  [data-split].show-words .w { transform: none; }
+  .hero-wrap { perspective: 1500px; }
+  .hero { transform-style: preserve-3d; transition: transform .35s ease-out; }
+  .partners-band { perspective: 1200px; }
+  .marquee { transform: rotateX(8deg); transform-style: preserve-3d; }
+  .cases-grid, #nang-luc .cols-2, .mp-grid { perspective: 1200px; }
+  .case-card, .mp-tile, .stat-box { transform-style: preserve-3d; }
+  .method-card.reveal, .service-card.reveal, .case-card.reveal, .mp-tile.reveal, .stat-box.reveal {
+    transform: perspective(1000px) rotateX(16deg) translateY(44px); transform-origin: center bottom; }
+  .method-card.reveal.show, .service-card.reveal.show, .case-card.reveal.show, .mp-tile.reveal.show, .stat-box.reveal.show { transform: none; }
 </style>
 </head>
 <body>
@@ -299,8 +319,8 @@
 <div class="stats-strip">
   <div class="stats-inner">
     <div class="stat-item reveal"><div class="stat-num"><span class="count" data-to="250">0</span><span class="suf">+</span></div><div class="stat-label">ĐỐI TÁC &amp; KHÁCH HÀNG</div></div>
-    <div class="stat-item reveal"><div class="stat-num">~<span class="count" data-to="1.2" data-dec="1">0</span><span class="suf"> tỉ</span></div><div class="stat-label">NGÂN SÁCH ADS / THÁNG</div></div>
-    <div class="stat-item reveal"><div class="stat-num"><span class="count" data-to="80">0</span><span class="suf">tr</span></div><div class="stat-label">TRAFFIC ORGANIC / THÁNG (ĐỈNH)</div></div>
+    <div class="stat-item reveal"><div class="stat-num">~<span class="count" data-to="1.2" data-dec="1">0</span><span class="suf"> tỉ</span></div><div class="stat-label">NGÂN SÁCH QUẢNG CÁO VẬN HÀNH / THÁNG</div></div>
+    <div class="stat-item reveal"><div class="stat-num"><span class="count" data-to="100">0</span><span class="suf">tr</span></div><div class="stat-label">HỆ THỐNG FANPAGE · TRAFFIC TỰ NHIÊN / THÁNG</div></div>
     <div class="stat-item reveal"><div class="stat-num"><span class="count" data-to="5">0</span><span class="suf">+</span></div><div class="stat-label">NĂM KINH NGHIỆM THỰC CHIẾN</div></div>
   </div>
 </div>
@@ -329,7 +349,7 @@
   <div class="section-inner">
     <div class="section-head">
       <div class="label reveal">Cách tôi làm việc</div>
-      <h2 class="section-title reveal">Research → Strategy →<br>Execution → Optimization.</h2>
+      <h2 class="section-title" data-split>Research → Strategy →<br>Execution → Optimization.</h2>
       <p class="section-lead reveal">Mỗi chiến dịch đều đi qua 4 bước, không rút gọn, không bỏ qua.</p>
     </div>
     <div class="method-grid">
@@ -345,7 +365,7 @@
   <div class="section-inner">
     <div class="section-head">
       <div class="label reveal">Kết quả thực tế</div>
-      <h2 class="section-title reveal">Case studies chọn lọc.</h2>
+      <h2 class="section-title" data-split>Case studies chọn lọc.</h2>
       <p class="section-lead reveal">Con số thật, từ những chiến dịch tôi trực tiếp triển khai và chịu trách nhiệm.</p>
     </div>
     <div class="cases-grid">
@@ -402,7 +422,7 @@
       </div>
       <span class="mono" style="font-size:13px; color:rgba(255,255,255,0.5);">TRẠM Digital Agency</span>
     </div>
-    <h2 class="mp-title reveal">Đối tác chính thức của Meta.</h2>
+    <h2 class="mp-title" data-split>Đối tác chính thức của Meta.</h2>
     <p class="mp-lead reveal">Số liệu thực từ Meta Partnership Home — minh chứng cho quy mô và chất lượng vận hành quảng cáo mà TRẠM Agency đang quản lý trên nền tảng Meta.</p>
     <div class="mp-grid">
       <div class="mp-tile reveal"><div class="mp-num cyan">$<span class="count" data-to="506">0</span>K</div><div class="mp-label">TỔNG CHI TIÊU QUẢNG CÁO QUA META</div></div>
@@ -418,7 +438,7 @@
   <div class="section-inner">
     <div class="section-head">
       <div class="label reveal">Năng lực vận hành</div>
-      <h2 class="section-title reveal">Đa nền tảng · Đa ngành hàng.</h2>
+      <h2 class="section-title" data-split>Đa nền tảng · Đa ngành hàng.</h2>
       <p class="section-lead reveal">Quản lý ~1.2 tỉ ngân sách quảng cáo mỗi tháng trên nhiều nền tảng và ngành hàng khác nhau.</p>
     </div>
     <div class="cols-2" style="display:grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
@@ -433,8 +453,8 @@
         </div>
       </div>
       <div class="reveal" style="display:flex; flex-direction: column; gap: 20px;">
-        <div class="stat-box"><div class="sb-num">~1.2 tỉ<span>/tháng</span></div><div class="sb-txt">Ngân sách quảng cáo trực tiếp vận hành, chưa gồm ngân sách triển khai trên tài khoản của khách hàng.</div></div>
-        <div class="stat-box"><div class="sb-num">250<span>+</span></div><div class="sb-txt">Đối tác &amp; khách hàng đã đồng hành qua nhiều ngành hàng và nền tảng khác nhau.</div></div>
+        <div class="stat-box reveal"><div class="sb-num">~1.2 tỉ<span>/tháng</span></div><div class="sb-txt">Ngân sách quảng cáo trực tiếp vận hành, chưa gồm ngân sách triển khai trên tài khoản của khách hàng.</div></div>
+        <div class="stat-box reveal"><div class="sb-num">250<span>+</span></div><div class="sb-txt">Đối tác &amp; khách hàng đã đồng hành qua nhiều ngành hàng và nền tảng khác nhau.</div></div>
       </div>
     </div>
   </div>
@@ -444,7 +464,7 @@
   <div class="section-inner">
     <div class="section-head">
       <div class="label reveal">Tôi có thể giúp gì</div>
-      <h2 class="section-title reveal">Dịch vụ.</h2>
+      <h2 class="section-title" data-split>Dịch vụ.</h2>
       <p class="section-lead reveal">Không nhận tất cả mọi thứ. Chỉ làm những gì tôi thực sự chịu trách nhiệm được kết quả.</p>
     </div>
     <div class="services-grid">
@@ -461,7 +481,7 @@
 <div class="cta-section" id="lien-he">
   <div class="cta-prism"></div>
   <div class="cta-label"><span class="label light">Làm việc cùng nhau</span></div>
-  <h2 class="cta-big">Bài toán của<br>bạn là gì?</h2>
+  <h2 class="cta-big" data-split>Bài toán của<br>bạn là gì?</h2>
   <p>Tôi không nhận dự án để cho đẹp portfolio. Tôi nhận để ra kết quả. Nếu bạn đang cần một người chịu trách nhiệm thật sự — hãy nói chuyện.</p>
   <div class="cta-contact">
     <a href="mailto:cuongpham.contact@gmail.com" class="btn-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;margin-right:8px;"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>cuongpham.contact@gmail.com</a>
@@ -469,9 +489,10 @@
   </div>
 </div>
 
+<div class="tmarq cream rev"><div class="tmarq-row"><div class="t">Giải bài toán kinh doanh<span class="s">✦</span>Dữ liệu<span class="s">✦</span>Minh bạch<span class="s">✦</span>Kết quả thật<span class="s">✦</span></div><div class="t">Giải bài toán kinh doanh<span class="s">✦</span>Dữ liệu<span class="s">✦</span>Minh bạch<span class="s">✦</span>Kết quả thật<span class="s">✦</span></div></div></div>
+
 <footer>
   <div class="footer-inner">
-    <div class="footer-big">PHẠM DUY CƯỜNG®</div>
     <div class="footer-row">
       <p><span class="f-name">TRẠM Agency</span> — Digital Media &amp; Education<br>Ho Chi Minh City, Việt Nam</p>
       <p>© 2026 · phamduycuong.com<br>Marketer thực chiến · Meta Business Partner</p>
@@ -526,10 +547,23 @@
   })();
   // hero word split + focus-in
   document.querySelectorAll('[data-split]').forEach(h=>{ const out=document.createDocumentFragment();
-    [...h.childNodes].forEach(n=>{ const cls=n.nodeType===1?(' '+n.className):''; (n.textContent||'').split(/(\s+)/).forEach(tok=>{ if(!tok) return; if(/^\s+$/.test(tok)){out.appendChild(document.createTextNode(tok));} else{const s=document.createElement('span');s.className=('w'+cls).trim();s.textContent=tok;out.appendChild(s);} }); });
+    [...h.childNodes].forEach(n=>{ if(n.nodeType===1 && n.tagName==='BR'){ out.appendChild(document.createElement('br')); return; } const cls=n.nodeType===1?(' '+n.className):''; (n.textContent||'').split(/(\s+)/).forEach(tok=>{ if(!tok) return; if(/^\s+$/.test(tok)){out.appendChild(document.createTextNode(tok));} else{const s=document.createElement('span');s.className=('w'+cls).trim();s.textContent=tok;out.appendChild(s);} }); });
     h.innerHTML=''; h.appendChild(out); });
   const wio=new IntersectionObserver(es=>{es.forEach(e=>{ if(e.isIntersecting){ [...e.target.querySelectorAll('.w')].forEach((w,i)=>w.style.transitionDelay=(i*0.05)+'s'); e.target.classList.add('show-words'); wio.unobserve(e.target);} })},{threshold:.25});
   document.querySelectorAll('[data-split]').forEach(h=>wio.observe(h));
+  document.querySelectorAll('.btn-primary,.btn-light,.nav-cta,.btn-outline').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*0.25}px,${(e.clientY-r.top-r.height/2)*0.4}px)`;});
+    b.addEventListener('mouseleave',()=>b.style.transform='');
+  });
+  document.querySelectorAll('.method-card,.service-card,.case-card:not(.featured),.mp-tile,.stat-box').forEach(c=>{
+    c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();const px=(e.clientX-r.left)/r.width-0.5,py=(e.clientY-r.top)/r.height-0.5;c.style.transform=`translateY(-7px) rotateX(${(-py*10).toFixed(2)}deg) rotateY(${(px*10).toFixed(2)}deg) translateZ(14px)`;});
+    c.addEventListener('mouseleave',()=>c.style.transform='');
+  });
+  // hero 3D parallax tilt with mouse
+  (function(){const hw=document.querySelector('.hero-wrap'),he=document.querySelector('.hero'); if(!hw||!he||matchMedia('(hover:none)').matches)return;
+    hw.addEventListener('mousemove',e=>{const r=hw.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;he.style.transform=`rotateY(${(x*5).toFixed(2)}deg) rotateX(${(-y*4).toFixed(2)}deg)`;});
+    hw.addEventListener('mouseleave',()=>he.style.transform='');
+  })();
 
   document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4 * 0.07) + 's'; io.observe(el); });
   // stat items & mp tiles may not all be .reveal wrappers for counts — ensure counts animate
