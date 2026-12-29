@@ -271,6 +271,13 @@
   .method-card.reveal, .service-card.reveal, .case-card.reveal, .mp-tile.reveal, .stat-box.reveal {
     transform: perspective(1000px) rotateX(16deg) translateY(44px); transform-origin: center bottom; }
   .method-card.reveal.show, .service-card.reveal.show, .case-card.reveal.show, .mp-tile.reveal.show, .stat-box.reveal.show { transform: none; }
+
+  .hero { display: grid !important; grid-template-columns: 1.08fr 0.92fr; gap: 56px; align-items: center; }
+  .hero-content { min-width: 0; }
+  .hero-content h1 { font-size: clamp(38px, 4.6vw, 72px); max-width: none; }
+  .hero-photo { position: relative; }
+  .hero-photo img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 30px 70px rgba(0,0,0,0.55); display: block; }
+  @media (max-width: 900px){ .hero { grid-template-columns: 1fr !important; gap: 36px; } .hero-photo { max-width: 440px; } }
 </style>
 </head>
 <body>
@@ -282,10 +289,6 @@
 <nav id="nav">
   <div class="nav-left">
     <div class="nav-logo">Phạm Duy Cường<sup>®</sup></div>
-    <div class="nav-tag">
-      <svg class="barcode" viewBox="0 0 54 20" aria-hidden="true"><g fill="#121212"><rect x="0" width="2" height="20"/><rect x="4" width="1" height="20"/><rect x="7" width="3" height="20"/><rect x="12" width="1" height="20"/><rect x="15" width="2" height="20"/><rect x="19" width="1" height="20"/><rect x="22" width="3" height="20"/><rect x="27" width="2" height="20"/><rect x="31" width="1" height="20"/><rect x="34" width="3" height="20"/><rect x="39" width="1" height="20"/><rect x="42" width="2" height="20"/><rect x="46" width="1" height="20"/><rect x="49" width="3" height="20"/></g></svg>
-      <span>MARKETER</span>
-    </div>
   </div>
   <ul class="nav-links">
     <li><a href="#triet-ly">Triết lý</a></li>
@@ -299,12 +302,7 @@
 <div class="hero-wrap">
   <div class="prism" id="prism"></div>
   <div class="hero">
-    <div class="hero-tabs reveal">
-      <div class="hero-tab">Meta Verified</div>
-      <div class="hero-tab">Performance Ads</div>
-      <div class="hero-tab">Organic System</div>
-      <div class="hero-tab">KOL &amp; Livestream</div>
-    </div>
+    <div class="hero-content">
     <div class="hero-eyebrow reveal"><span class="label light">5+ năm thực chiến · HCMC</span></div>
     <h1 data-split>Tôi không chạy ads. Tôi giải <span class="accent">bài toán kinh doanh</span> bằng dữ liệu.</h1>
     <p class="hero-desc reveal">Giám đốc vận hành <strong>TRẠM Agency</strong> — đồng hành cùng <strong>250+ thương hiệu</strong> trong ngành digital marketing &amp; ecommerce tại Việt Nam. Tăng trưởng thực sự, không phải số đẹp trên dashboard.</p>
@@ -313,6 +311,8 @@
       <a href="#lien-he" class="btn-ghost">Liên hệ hợp tác <span class="arrow">→</span></a>
     </div>
     <div class="hero-meta reveal"><span>EST. 2019</span><span>BASED IN HCMC</span><span>META BUSINESS PARTNER</span><span class="scrolltip">CUỘN XUỐNG ↓</span></div>
+    </div>
+    <div class="hero-photo reveal"><img src="me.jpg" alt="Phạm Duy Cường — FPT Education"></div>
   </div>
 </div>
 
