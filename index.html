@@ -4,194 +4,269 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Phạm Duy Cường — Marketer Thực Chiến</title>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --navy: #0B1E3D; --navy-soft: #16335C; --blue: #1A6EFF; --blue-light: #4A90FF;
-    --blue-pale: #DCEAFF; --sky: #EAF3FF; --cyan: #2BB3FF; --white: #FFFFFF;
-    --off-white: #F7FAFF; --gray-100: #F1F5FB; --gray-300: #D6E0EE; --gray-500: #6B7A95;
-    --gray-700: #3A4A66; --text: #15233D; --text-soft: #4A5A75; --text-muted: #8290A8;
+    --cream: #F4F2EC; --cream-2: #EEEBE3; --ink: #121212; --ink-deep: #0C0C0C;
+    --ink-soft: #55524B; --ink-muted: #8C887E; --line: rgba(18,18,18,0.12);
+    --red: #ED4A22; --red-2: #FF5C33; --blue: #1D9BF0; --card: #FFFFFF;
   }
   html { scroll-behavior: smooth; }
-  body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--white); color: var(--text); line-height: 1.6; overflow-x: hidden; }
-  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
-  .reveal.show { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.8); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(11,30,61,0.06); transition: padding 0.3s, box-shadow 0.3s; }
-  nav.scrolled { padding: 12px 40px; box-shadow: 0 4px 30px rgba(11,30,61,0.06); }
-  .nav-logo { font-weight: 800; font-size: 18px; letter-spacing: -0.01em; color: var(--navy); }
-  .nav-logo span { color: var(--blue); }
-  .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
-  .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-soft); text-decoration: none; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--navy); }
-  .nav-cta { background: var(--navy); color: white !important; padding: 10px 22px; border-radius: 30px; font-weight: 600 !important; transition: all 0.2s !important; }
-  .nav-cta:hover { background: var(--blue); transform: translateY(-1px); }
-  .nav-mobile-cta { display: none; background: var(--navy); color: white; font-size: 13px; font-weight: 600; padding: 9px 18px; border-radius: 30px; text-decoration: none; }
-  .hero-wrap { position: relative; background: radial-gradient(ellipse 80% 50% at 70% 0%, rgba(43,179,255,0.12), transparent), linear-gradient(180deg, var(--sky) 0%, var(--white) 70%); overflow: hidden; }
-  .hero-wrap::before { content: ''; position: absolute; top: -10%; right: -5%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(26,110,255,0.10), transparent 60%); border-radius: 50%; pointer-events: none; }
-  .hero { min-height: 100vh; display: flex; align-items: center; padding: 140px 40px 100px; max-width: 1120px; margin: 0 auto; position: relative; z-index: 1; }
-  .hero-content { max-width: 760px; }
-  .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); background: var(--blue-pale); padding: 8px 16px; border-radius: 30px; margin-bottom: 32px; }
-  .hero-eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.6; } }
-  .hero h1 { font-size: clamp(44px, 6.5vw, 82px); font-weight: 900; line-height: 1.02; letter-spacing: -0.03em; margin-bottom: 28px; color: var(--navy); }
-  .hero h1 .accent { color: var(--blue); position: relative; }
-  .hero-desc { font-size: 19px; color: var(--text-soft); line-height: 1.7; margin-bottom: 44px; font-weight: 400; max-width: 640px; }
-  .hero-desc strong { color: var(--navy); font-weight: 600; }
+  body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--red); color: #fff; }
+
+  /* reveal — blur to focus (TRI style) */
+  .reveal { opacity: 0; transform: translateY(26px); filter: blur(10px); transition: opacity .85s cubic-bezier(.16,1,.3,1), transform .85s cubic-bezier(.16,1,.3,1), filter .85s cubic-bezier(.16,1,.3,1); }
+  .reveal.show { opacity: 1; transform: none; filter: blur(0); }
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;filter:none;transition:none} }
+
+  /* mono label with red dot */
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .label { display: inline-flex; align-items: center; gap: 9px; font-family: 'Be Vietnam Pro', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); }
+  .label::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+  .label.light { color: rgba(255,255,255,0.75); }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; background: rgba(244,242,236,0.82); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: padding .3s, border-color .3s; }
+  nav.scrolled { padding: 13px 40px; border-bottom: 1px solid var(--line); }
+  .nav-left { display: flex; align-items: center; gap: 18px; }
+  .nav-logo { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--ink); }
+  .nav-logo sup { color: var(--red); font-size: 10px; }
+  .nav-tag { display: flex; align-items: center; gap: 8px; padding-left: 18px; border-left: 1px solid var(--line); }
+  .barcode { height: 20px; width: 54px; }
+  .nav-tag span { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--ink); }
+  .nav-links { display: flex; gap: 30px; list-style: none; align-items: center; }
+  .nav-links a { font-size: 14px; font-weight: 500; color: var(--ink-soft); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta { background: var(--ink); color: #fff !important; padding: 10px 22px; border-radius: 40px; font-weight: 600 !important; transition: all .2s !important; }
+  .nav-cta:hover { background: var(--red); }
+  .nav-mobile-cta { display: none; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; padding: 9px 18px; border-radius: 40px; text-decoration: none; }
+
+  /* HERO (dark + prism) */
+  .hero-wrap { position: relative; background: var(--ink-deep); overflow: hidden; }
+  .prism { position: absolute; inset: -10% -10% auto auto; top: -5%; right: -5%; width: 85%; height: 115%; background: conic-gradient(from 210deg at 62% 50%, transparent 0deg, rgba(60,80,255,0.55) 40deg, rgba(0,200,255,0.5) 70deg, rgba(0,230,160,0.45) 95deg, rgba(255,210,40,0.5) 120deg, rgba(255,70,40,0.6) 150deg, rgba(220,40,160,0.5) 180deg, transparent 230deg); filter: blur(70px); opacity: 0.55; pointer-events: none; transition: transform .5s cubic-bezier(.16,1,.3,1); }
+  .hero { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 170px 40px 110px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+  .hero-tabs { display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,0.14); border-bottom: 1px solid rgba(255,255,255,0.14); margin-bottom: 56px; flex-wrap: wrap; }
+  .hero-tab { flex: 1; min-width: 150px; padding: 16px 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: rgba(255,255,255,0.78); text-align: center; border-right: 1px solid rgba(255,255,255,0.1); }
+  .hero-tab:last-child { border-right: none; }
+  .hero-eyebrow { margin-bottom: 30px; }
+  .hero h1 { font-size: clamp(46px, 7.2vw, 96px); font-weight: 800; line-height: 0.98; letter-spacing: -0.035em; color: #fff; margin-bottom: 30px; max-width: 14ch; }
+  .hero h1 .accent { color: var(--red); }
+  .hero-desc { font-size: clamp(17px,2vw,20px); color: rgba(255,255,255,0.72); line-height: 1.65; max-width: 620px; margin-bottom: 44px; }
+  .hero-desc strong { color: #fff; font-weight: 600; }
   .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-  .btn-primary { background: var(--navy); color: white; font-family: 'Be Vietnam Pro', sans-serif; font-size: 15px; font-weight: 600; padding: 16px 32px; border-radius: 30px; text-decoration: none; border: none; cursor: pointer; transition: all 0.25s; }
-  .btn-primary:hover { background: var(--blue); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(26,110,255,0.3); }
-  .btn-ghost { color: var(--navy); font-family: 'Be Vietnam Pro', sans-serif; font-size: 15px; font-weight: 600; padding: 16px 8px; text-decoration: none; border: none; background: none; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: gap 0.2s; }
-  .btn-ghost:hover { gap: 14px; }
-  .btn-ghost .arrow { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 50%; background: var(--blue-pale); color: var(--blue); font-size: 16px; transition: all 0.2s; }
-  .btn-ghost:hover .arrow { background: var(--blue); color: white; }
-  .stats-strip { background: var(--navy); padding: 56px 40px; position: relative; overflow: hidden; }
-  .stats-strip::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse 60% 100% at 80% 50%, rgba(43,179,255,0.15), transparent); pointer-events: none; }
-  .stats-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; position: relative; z-index: 1; }
-  .stat-item { text-align: center; }
-  .stat-num { font-size: 44px; font-weight: 900; color: var(--white); letter-spacing: -0.03em; line-height: 1; margin-bottom: 8px; }
-  .stat-num span { color: var(--cyan); }
-  .stat-label { font-size: 13px; color: rgba(255,255,255,0.6); font-weight: 400; }
-  section { padding: 100px 40px; }
-  .section-inner { max-width: 1120px; margin: 0 auto; }
-  .section-eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 18px; }
-  .section-title { font-size: clamp(30px, 4.5vw, 48px); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 18px; color: var(--navy); }
-  .section-lead { font-size: 18px; color: var(--text-soft); line-height: 1.7; max-width: 620px; margin-bottom: 60px; }
-  .philosophy-bg { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%); position: relative; overflow: hidden; }
-  .philosophy-bg::before { content: '"'; position: absolute; top: -40px; left: 20px; font-size: 320px; font-weight: 900; color: rgba(43,179,255,0.06); font-family: Georgia, serif; line-height: 1; }
-  .philosophy-quote { font-size: clamp(26px, 4vw, 46px); font-weight: 800; line-height: 1.25; color: var(--white); max-width: 860px; margin-bottom: 28px; letter-spacing: -0.02em; position: relative; z-index: 1; }
-  .philosophy-quote em { color: var(--cyan); font-style: normal; }
-  .philosophy-sub { font-size: 17px; color: rgba(255,255,255,0.6); position: relative; z-index: 1; line-height: 1.7; }
+  .btn-primary { background: var(--red); color: #fff; font-family: inherit; font-size: 15px; font-weight: 600; padding: 16px 32px; border-radius: 40px; text-decoration: none; cursor: pointer; transition: all .25s; }
+  .btn-primary:hover { background: #fff; color: var(--ink); transform: translateY(-2px); }
+  .btn-ghost { color: #fff; font-family: inherit; font-size: 15px; font-weight: 600; padding: 16px 6px; text-decoration: none; display: flex; align-items: center; gap: 10px; transition: gap .2s; }
+  .btn-ghost:hover { gap: 15px; }
+  .btn-ghost .arrow { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); font-size: 15px; transition: all .2s; }
+  .btn-ghost:hover .arrow { background: #fff; color: var(--ink); }
+
+  /* STATS */
+  .stats-strip { background: var(--cream); padding: 64px 40px; border-bottom: 1px solid var(--line); }
+  .stats-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat-item { padding: 0 32px; border-left: 1px solid var(--line); }
+  .stat-item:first-child { border-left: none; padding-left: 0; }
+  .stat-num { font-size: clamp(40px,5vw,60px); font-weight: 800; color: var(--ink); letter-spacing: -0.04em; line-height: 1; }
+  .stat-num .suf { color: var(--red); }
+  .stat-label { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-muted); margin-top: 14px; line-height: 1.5; letter-spacing: 0.02em; }
+
+  /* SECTIONS */
+  section { padding: 110px 40px; }
+  .section-inner { max-width: 1180px; margin: 0 auto; }
+  .section-head { margin-bottom: 60px; }
+  .section-title { font-size: clamp(34px, 5vw, 60px); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; color: var(--ink); margin-top: 20px; }
+  .section-lead { font-size: 18px; color: var(--ink-soft); line-height: 1.7; max-width: 620px; margin-top: 20px; }
+
+  /* PARTNERS MARQUEE */
+  .partners-band { background: var(--cream); padding: 70px 0 74px; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .partners-head { text-align: center; margin-bottom: 40px; padding: 0 40px; }
+  .partners-head .label { margin-bottom: 14px; }
+  .partners-head .ph-title { font-size: clamp(24px,3vw,34px); font-weight: 800; color: var(--ink); letter-spacing: -0.03em; }
+  .marquee-wrap { display: flex; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+  .marquee { display: flex; gap: 14px; width: max-content; animation: scroll-x 44s linear infinite; }
+  .marquee:hover { animation-play-state: paused; }
+  @keyframes scroll-x { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 7px)); } }
+  @media (prefers-reduced-motion: reduce){ .marquee{animation:none} }
+  .logo-chip { display: inline-flex; align-items: center; padding: 14px 26px; border: 1px solid var(--line); border-radius: 40px; background: var(--card); font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; transition: all .2s; }
+  .logo-chip:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* PHILOSOPHY — big editorial statement */
+  .philo { background: var(--cream); border-bottom: 1px solid var(--line); }
+  .philo-quote { font-size: clamp(30px,4.6vw,58px); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; color: var(--ink); max-width: 16ch; margin: 26px 0 30px; }
+  .philo-quote em { color: var(--red); font-style: normal; }
+  .philo-sub { font-size: 17px; color: var(--ink-soft); line-height: 1.7; max-width: 560px; }
+
+  /* METHOD */
   .method-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .method-card { background: var(--white); border: 1px solid var(--gray-300); border-radius: 16px; padding: 32px 28px; position: relative; transition: all 0.3s cubic-bezier(0.16,1,0.3,1); }
-  .method-card:hover { transform: translateY(-6px); border-color: var(--blue-light); box-shadow: 0 20px 40px rgba(26,110,255,0.12); }
-  .method-num { position: absolute; top: 24px; right: 24px; font-size: 32px; font-weight: 900; color: var(--gray-100); line-height: 1; }
-  .method-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--blue-pale); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px; }
-  .method-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; color: var(--navy); }
-  .method-card p { font-size: 13.5px; color: var(--text-soft); line-height: 1.6; }
-  .cases-section { background: var(--off-white); }
-  .cases-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .case-card { background: var(--white); border: 1px solid var(--gray-300); border-radius: 20px; padding: 40px; position: relative; overflow: hidden; transition: all 0.3s cubic-bezier(0.16,1,0.3,1); }
-  .case-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(11,30,61,0.1); border-color: var(--blue-light); }
-  .case-card.featured { grid-column: span 2; display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%); border: none; }
-  .case-card.featured:hover { box-shadow: 0 24px 60px rgba(11,30,61,0.25); }
-  .case-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; border-radius: 30px; background: var(--blue-pale); color: var(--blue); margin-bottom: 22px; }
-  .case-card.featured .case-tag { background: rgba(43,179,255,0.18); color: var(--cyan); }
-  .case-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 14px; color: var(--navy); line-height: 1.25; letter-spacing: -0.01em; }
-  .case-card.featured h3 { color: var(--white); font-size: 28px; }
-  .case-card .case-desc { font-size: 14.5px; color: var(--text-soft); line-height: 1.65; margin-bottom: 32px; }
-  .case-card.featured .case-desc { color: rgba(255,255,255,0.7); }
-  .case-card.featured .case-desc strong { color: var(--white); }
-  .case-metrics { display: flex; gap: 28px; flex-wrap: wrap; }
-  .case-metric .m-num { font-size: 28px; font-weight: 900; color: var(--navy); letter-spacing: -0.03em; line-height: 1; }
-  .case-card.featured .m-num { color: var(--white); }
-  .case-metric .m-num.accent { color: var(--blue); }
-  .case-card.featured .m-num.accent { color: var(--cyan); }
-  .case-metric .m-label { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+  .method-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 32px 28px; position: relative; transition: all .3s cubic-bezier(.16,1,.3,1); }
+  .method-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(18,18,18,0.09); }
+  .method-num { position: absolute; top: 26px; right: 28px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; color: var(--red); }
+  .method-icon { width: 52px; height: 52px; border-radius: 13px; background: var(--cream-2); display: flex; align-items: center; justify-content: center; color: var(--ink); margin-bottom: 22px; }
+  .method-icon svg { width: 26px; height: 26px; }
+  .method-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
+  .method-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
+
+  /* CASES */
+  .cases-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .case-card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 40px; transition: all .3s cubic-bezier(.16,1,.3,1); }
+  .case-card:hover { transform: translateY(-6px); box-shadow: 0 28px 55px rgba(18,18,18,0.1); }
+  .case-card.featured { grid-column: span 2; display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; background: var(--ink-deep); border-color: var(--ink-deep); }
+  .case-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; padding: 7px 15px; border-radius: 40px; background: var(--cream-2); color: var(--ink); margin-bottom: 22px; }
+  .case-card.featured .case-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); }
+  .case-card h3 { font-size: 23px; font-weight: 800; margin-bottom: 14px; line-height: 1.22; letter-spacing: -0.02em; }
+  .case-card.featured h3 { color: #fff; font-size: 30px; }
+  .case-desc { font-size: 14.5px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 32px; }
+  .case-card.featured .case-desc { color: rgba(255,255,255,0.68); }
+  .case-card.featured .case-desc strong { color: #fff; }
+  .case-metrics { display: flex; gap: 30px; flex-wrap: wrap; }
+  .case-metric .m-num { font-size: 30px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; line-height: 1; }
+  .case-card.featured .m-num { color: #fff; }
+  .case-metric .m-num.accent { color: var(--red); }
+  .case-metric .m-label { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--ink-muted); margin-top: 7px; letter-spacing: 0.02em; }
   .case-card.featured .m-label { color: rgba(255,255,255,0.5); }
-  .case-visual { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 28px; }
-  .visual-label { font-size: 11px; color: rgba(255,255,255,0.5); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+  .case-visual { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 28px; }
+  .visual-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.5); margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.04em; }
   .mini-chart { display: flex; flex-direction: column; gap: 14px; }
   .mini-bar-row { display: flex; align-items: center; gap: 12px; }
-  .mini-bar-label { font-size: 11.5px; color: rgba(255,255,255,0.65); width: 90px; flex-shrink: 0; }
+  .mini-bar-label { font-size: 11.5px; color: rgba(255,255,255,0.65); width: 72px; flex-shrink: 0; }
   .mini-bar-track { flex: 1; height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
-  .mini-bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--blue), var(--cyan)); width: 0; transition: width 1.2s cubic-bezier(0.16,1,0.3,1); }
-  .mini-bar-val { font-size: 12px; color: var(--white); font-weight: 700; width: 54px; text-align: right; flex-shrink: 0; }
+  .mini-bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--red), var(--red-2)); width: 0; transition: width 1.2s cubic-bezier(.16,1,.3,1); }
+  .mini-bar-val { font-size: 12px; color: #fff; font-weight: 700; width: 48px; text-align: right; flex-shrink: 0; }
+
+  /* META PARTNER */
+  .mp-section { background: var(--ink-deep); position: relative; overflow: hidden; }
+  .mp-section::before { content:''; position:absolute; top:-30%; right:-10%; width:600px; height:600px; background: radial-gradient(circle, rgba(29,155,240,0.18), transparent 62%); border-radius:50%; pointer-events:none; }
+  .mp-inner { max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
+  .mp-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+  .mp-verified { display: inline-flex; align-items: center; gap: 9px; background: rgba(29,155,240,0.15); border: 1px solid rgba(29,155,240,0.35); border-radius: 40px; padding: 9px 17px; }
+  .mp-verified svg { width: 18px; height: 18px; color: var(--blue); }
+  .mp-verified span { font-size: 13px; font-weight: 700; color: var(--blue); }
+  .mp-title { font-size: clamp(30px,4.6vw,56px); font-weight: 800; color: #fff; letter-spacing: -0.035em; line-height: 1.05; margin-bottom: 16px; }
+  .mp-lead { font-size: 17px; color: rgba(255,255,255,0.6); line-height: 1.7; max-width: 660px; margin-bottom: 50px; }
+  .mp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .mp-tile { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 30px 26px; }
+  .mp-tile .mp-num { font-size: 44px; font-weight: 800; color: #fff; letter-spacing: -0.04em; line-height: 1; }
+  .mp-tile .mp-num.cyan { color: var(--blue); }
+  .mp-tile .mp-label { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: rgba(255,255,255,0.6); margin-top: 12px; line-height: 1.5; }
+  .mp-note { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: rgba(255,255,255,0.38); margin-top: 30px; }
+
+  /* CHIPS */
+  .sub-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 18px; }
+  .industries { display: flex; gap: 12px; flex-wrap: wrap; }
+  .industry-chip { padding: 10px 20px; border-radius: 40px; background: var(--card); border: 1px solid var(--line); color: var(--ink); font-size: 14px; font-weight: 500; transition: all .2s; }
+  .industry-chip:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .stat-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+  .stat-box .sb-num { font-size: 40px; font-weight: 800; color: var(--ink); letter-spacing: -0.04em; line-height: 1; }
+  .stat-box .sb-num span { color: var(--red); }
+  .stat-box .sb-txt { font-size: 14px; color: var(--ink-soft); margin-top: 10px; }
+
+  /* SERVICES */
   .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .service-card { border: 1px solid var(--gray-300); border-radius: 18px; padding: 36px 30px; background: var(--white); transition: all 0.3s cubic-bezier(0.16,1,0.3,1); }
-  .service-card:hover { border-color: var(--blue-light); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(26,110,255,0.1); }
-  .service-icon { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, var(--blue-pale), var(--sky)); display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 22px; }
-  .service-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--navy); }
-  .service-card p { font-size: 13.5px; color: var(--text-soft); line-height: 1.65; }
-  .meta-badge { display: inline-flex; align-items: center; gap: 14px; background: var(--white); border: 1px solid var(--gray-300); border-radius: 14px; padding: 18px 26px; box-shadow: 0 8px 24px rgba(11,30,61,0.05); }
-  .meta-badge .badge-check { width: 40px; height: 40px; border-radius: 50%; background: var(--blue); color: white; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
-  .meta-badge .badge-text { font-size: 15px; font-weight: 700; color: var(--navy); }
-  .meta-badge .badge-sub { font-size: 12px; color: var(--text-muted); }
-  .industries { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
-  .industry-chip { padding: 10px 20px; border-radius: 30px; background: var(--gray-100); color: var(--text); font-size: 14px; font-weight: 500; transition: all 0.2s; }
-  .industry-chip:hover { background: var(--navy); color: white; }
-  .cta-section { text-align: center; padding: 120px 40px; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%); position: relative; overflow: hidden; }
-  .cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; width: 800px; height: 800px; transform: translate(-50%,-50%); background: radial-gradient(circle, rgba(43,179,255,0.12), transparent 60%); pointer-events: none; }
-  .cta-section h2 { font-size: clamp(36px, 5.5vw, 64px); font-weight: 900; letter-spacing: -0.03em; margin-bottom: 18px; color: var(--white); position: relative; line-height: 1.05; }
-  .cta-section p { font-size: 18px; color: rgba(255,255,255,0.65); margin: 0 auto 44px; max-width: 500px; line-height: 1.7; position: relative; }
-  .cta-contact { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
-  .btn-primary-light { background: var(--white); color: var(--navy); font-family: 'Be Vietnam Pro', sans-serif; font-size: 15px; font-weight: 600; padding: 16px 32px; border-radius: 30px; text-decoration: none; cursor: pointer; transition: all 0.25s; }
-  .btn-primary-light:hover { background: var(--cyan); color: var(--navy); transform: translateY(-2px); }
-  .btn-ghost-light { color: rgba(255,255,255,0.85); font-size: 15px; font-weight: 600; padding: 16px 24px; text-decoration: none; border: 1px solid rgba(255,255,255,0.2); border-radius: 30px; transition: all 0.2s; }
-  .btn-ghost-light:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.4); }
-  footer { background: var(--navy); padding: 40px; text-align: center; font-size: 13px; color: rgba(255,255,255,0.5); border-top: 1px solid rgba(255,255,255,0.08); }
-  footer p { margin-bottom: 4px; }
-  .partners-band { background: var(--white); padding: 56px 0 64px; border-bottom: 1px solid var(--gray-300); overflow: hidden; }
-  .partners-head { text-align: center; margin-bottom: 36px; padding: 0 40px; }
-  .partners-head .ph-label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
-  .partners-head .ph-title { font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; }
-  .marquee { display: flex; gap: 16px; width: max-content; animation: scroll-x 36s linear infinite; }
-  .marquee:hover { animation-play-state: paused; }
-  .marquee-wrap { display: flex; gap: 16px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  @keyframes scroll-x { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 8px)); } }
-  @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
-  .logo-chip { display: inline-flex; align-items: center; justify-content: center; padding: 16px 28px; border: 1px solid var(--gray-300); border-radius: 12px; background: var(--off-white); font-size: 15px; font-weight: 700; color: var(--gray-700); white-space: nowrap; flex-shrink: 0; transition: all 0.2s; letter-spacing: -0.01em; }
-  .logo-chip:hover { background: var(--navy); color: white; border-color: var(--navy); }
-  /* ===== TABLET (≤1024px) ===== */
+  .service-card { border: 1px solid var(--line); border-radius: 18px; padding: 36px 30px; background: var(--card); transition: all .3s cubic-bezier(.16,1,.3,1); }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(18,18,18,0.09); }
+  .service-icon { width: 56px; height: 56px; border-radius: 15px; background: var(--cream-2); display: flex; align-items: center; justify-content: center; color: var(--ink); margin-bottom: 24px; }
+  .service-icon svg { width: 28px; height: 28px; }
+  .service-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
+  .service-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.65; }
+
+  /* CTA */
+  .cta-section { background: var(--ink-deep); position: relative; overflow: hidden; text-align: center; padding: 130px 40px; }
+  .cta-prism { position: absolute; inset: 0; background: conic-gradient(from 180deg at 50% 60%, transparent, rgba(60,80,255,0.3) 60deg, rgba(0,220,160,0.25) 120deg, rgba(255,70,40,0.35) 180deg, rgba(220,40,160,0.3) 240deg, transparent 320deg); filter: blur(90px); opacity: 0.5; pointer-events: none; }
+  .cta-section > * { position: relative; z-index: 1; }
+  .cta-big { font-size: clamp(44px,7vw,88px); font-weight: 800; color: #fff; letter-spacing: -0.04em; line-height: 0.98; margin: 20px auto 20px; }
+  .cta-section p { font-size: 18px; color: rgba(255,255,255,0.65); max-width: 500px; margin: 0 auto 42px; line-height: 1.7; }
+  .cta-contact { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-light { background: #fff; color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 600; padding: 16px 30px; border-radius: 40px; text-decoration: none; transition: all .25s; display: inline-flex; align-items: center; }
+  .btn-light:hover { background: var(--red); color: #fff; transform: translateY(-2px); }
+  .btn-outline { color: rgba(255,255,255,0.85); font-size: 15px; font-weight: 600; padding: 16px 26px; text-decoration: none; border: 1px solid rgba(255,255,255,0.25); border-radius: 40px; transition: all .2s; }
+  .btn-outline:hover { background: rgba(255,255,255,0.08); border-color: #fff; }
+  .cta-label { display: inline-flex; margin-bottom: 4px; }
+
+  /* FOOTER */
+  footer { background: var(--ink-deep); padding: 70px 40px 44px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .footer-inner { max-width: 1180px; margin: 0 auto; }
+  .footer-big { font-size: clamp(40px,9vw,120px); font-weight: 800; color: rgba(255,255,255,0.06); letter-spacing: -0.04em; line-height: 0.9; margin-bottom: 40px; }
+  .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 28px; }
+  .footer-row p { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+  .footer-row .f-name { color: #fff; font-weight: 700; }
+
   @media (max-width: 1024px) {
-    nav { padding: 16px 28px; }
-    .nav-links { gap: 22px; }
-    section { padding: 80px 32px; }
-    .hero { padding: 130px 32px 80px; }
-    .stats-strip { padding: 48px 32px; }
-    .method-grid { grid-template-columns: repeat(2, 1fr); }
-    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    nav { padding: 16px 28px; } .nav-links { gap: 20px; } .nav-tag { display: none; }
+    section { padding: 84px 28px; } .hero { padding: 150px 28px 90px; }
+    .method-grid, .services-grid { grid-template-columns: repeat(2, 1fr); }
     .case-card.featured { grid-template-columns: 1fr; gap: 32px; }
-    .case-card.featured .case-visual { margin-top: 4px; }
-    #nang-luc .section-inner > div[style*="grid"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+    .mp-grid { grid-template-columns: repeat(2,1fr); }
+    .cols-2 { grid-template-columns: 1fr !important; gap: 32px !important; }
   }
-  /* ===== MOBILE (≤768px) ===== */
   @media (max-width: 768px) {
-    nav { padding: 14px 18px; }
-    .nav-links { display: none; }
-    .nav-mobile-cta { display: inline-block; }
-    section { padding: 64px 20px; }
-    .section-lead { margin-bottom: 44px; }
-    .hero { padding: 110px 20px 64px; min-height: auto; }
-    .hero h1 { font-size: clamp(36px, 9vw, 52px); }
-    .hero-desc { font-size: 17px; }
-    .hero-actions { gap: 12px; }
-    .stats-strip { padding: 40px 20px; }
-    .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 28px 20px; }
-    .stat-num { font-size: 34px; }
-    .philosophy-bg::before { font-size: 200px; top: -20px; }
-    .method-grid { grid-template-columns: 1fr; gap: 16px; }
-    .cases-grid { grid-template-columns: 1fr; }
-    .case-card { padding: 32px 26px; }
-    .case-card.featured { grid-column: 1; display: block; padding: 32px 26px; }
-    .case-card.featured .case-visual { margin-top: 28px; }
-    .case-card.featured h3 { font-size: 24px; }
-    .case-metrics { gap: 22px; }
-    .services-grid { grid-template-columns: 1fr; gap: 16px; }
-    .cta-section { padding: 80px 20px; }
-    .partners-band { padding: 44px 0 48px; }
+    nav { padding: 14px 18px; } .nav-links { display: none; } .nav-mobile-cta { display: inline-block; }
+    section { padding: 66px 20px; } .hero { padding: 120px 20px 70px; min-height: auto; }
+    .hero-tabs { margin-bottom: 40px; } .hero-tab { min-width: 50%; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .stats-strip { padding: 44px 20px; } .stats-inner { grid-template-columns: 1fr 1fr; gap: 36px 0; }
+    .stat-item { padding: 0 20px; } .stat-item:nth-child(3){ border-left:none; padding-left:20px; }
+    .stat-item:nth-child(odd){ border-left:none; padding-left:0; }
+    .method-grid { grid-template-columns: 1fr; } .cases-grid { grid-template-columns: 1fr; }
+    .case-card.featured { grid-column: 1; display: block; } .case-card.featured .case-visual { margin-top: 28px; }
+    .services-grid { grid-template-columns: 1fr; } .section-head { margin-bottom: 44px; }
+    .cta-section { padding: 84px 20px; } .partners-band { padding: 48px 0 52px; }
+    footer { padding: 50px 20px 36px; }
   }
-  /* ===== MOBILE NHỎ (≤420px) ===== */
   @media (max-width: 420px) {
-    .hero-eyebrow { font-size: 11px; padding: 7px 14px; }
     .hero-actions { flex-direction: column; align-items: stretch; }
-    .hero-actions .btn-primary { text-align: center; }
-    .hero-actions .btn-ghost { justify-content: center; }
-    .stats-inner { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
-    .stat-num { font-size: 30px; }
-    .case-metrics { gap: 18px; }
-    .case-metric .m-num { font-size: 24px; }
-    .cta-contact { flex-direction: column; }
-    .cta-contact a { text-align: center; }
-    .logo-chip { padding: 13px 20px; font-size: 14px; }
+    .hero-actions .btn-primary { text-align: center; } .hero-actions .btn-ghost { justify-content: center; }
+    .mp-grid { grid-template-columns: 1fr 1fr; gap: 14px; } .mp-tile { padding: 22px 18px; } .mp-tile .mp-num { font-size: 34px; }
+    .cta-contact { flex-direction: column; } .cta-contact a { text-align: center; justify-content:center; }
+    .case-metric .m-num { font-size: 26px; }
   }
+
+  /* ===== TRI-style enhancements ===== */
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--red); z-index: 300; }
+  .grain { position: fixed; inset: 0; z-index: 180; pointer-events: none; opacity: 0.05; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 170px 170px; }
+  .cur, .cur-d { position: fixed; top: 0; left: 0; z-index: 320; pointer-events: none; border-radius: 50%; }
+  .cur { width: 34px; height: 34px; border: 1px solid rgba(18,18,18,0.35); transition: width .25s, height .25s, background .25s, border-color .25s; }
+  .cur.big { width: 72px; height: 72px; background: rgba(237,74,34,0.1); border-color: transparent; }
+  .cur-d { width: 6px; height: 6px; background: var(--red); }
+  @media (hover: none) { .cur, .cur-d { display: none; } }
+  @keyframes hue { to { filter: blur(70px) hue-rotate(360deg); } }
+  .prism { animation: hue 26s linear infinite; }
+  /* hero word focus-in */
+  [data-split] .w { display: inline-block; opacity: 0; filter: blur(14px); transform: translateY(0.35em); transition: opacity .7s cubic-bezier(.16,1,.3,1), filter .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+  [data-split].show-words .w { opacity: 1; filter: blur(0); transform: none; }
+  /* hero meta bar */
+  .hero-meta { display: flex; gap: 26px; flex-wrap: wrap; align-items: center; margin-top: 54px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.14); }
+  .hero-meta span { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.08em; color: rgba(255,255,255,0.5); }
+  .hero-meta .scrolltip { margin-left: auto; color: var(--red); animation: bob 1.8s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(4px)} }
+  /* big moving text band */
+  .tmarq { background: var(--ink-deep); overflow: hidden; padding: 30px 0; }
+  .tmarq-row { display: flex; width: max-content; animation: scroll-x 32s linear infinite; }
+  .tmarq-row .t { display: flex; align-items: center; gap: 36px; padding-right: 36px; white-space: nowrap; font-size: clamp(26px,3.6vw,44px); font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+  .tmarq-row .s { color: var(--red); font-size: 0.7em; }
+  /* logo wall images */
+  .logo-chip { height: 78px; min-width: 156px; padding: 0 30px; display: inline-flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; flex-shrink: 0; transition: transform .25s, box-shadow .25s; }
+  .logo-chip img { max-height: 42px; max-width: 128px; width: auto; object-fit: contain; }
+  .logo-chip:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(18,18,18,0.1); }
 </style>
 </head>
 <body>
+<div id="progress"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div>
+<div class="cur-d" aria-hidden="true"></div>
 
 <nav id="nav">
-  <div class="nav-logo">Phạm Duy Cường<span>.</span></div>
+  <div class="nav-left">
+    <div class="nav-logo">Phạm Duy Cường<sup>®</sup></div>
+    <div class="nav-tag">
+      <svg class="barcode" viewBox="0 0 54 20" aria-hidden="true"><g fill="#121212"><rect x="0" width="2" height="20"/><rect x="4" width="1" height="20"/><rect x="7" width="3" height="20"/><rect x="12" width="1" height="20"/><rect x="15" width="2" height="20"/><rect x="19" width="1" height="20"/><rect x="22" width="3" height="20"/><rect x="27" width="2" height="20"/><rect x="31" width="1" height="20"/><rect x="34" width="3" height="20"/><rect x="39" width="1" height="20"/><rect x="42" width="2" height="20"/><rect x="46" width="1" height="20"/><rect x="49" width="3" height="20"/></g></svg>
+      <span>MARKETER</span>
+    </div>
+  </div>
   <ul class="nav-links">
     <li><a href="#triet-ly">Triết lý</a></li>
     <li><a href="#case-studies">Case studies</a></li>
@@ -202,70 +277,77 @@
 </nav>
 
 <div class="hero-wrap">
+  <div class="prism" id="prism"></div>
   <div class="hero">
-    <div class="hero-content">
-      <div class="hero-eyebrow"><span class="dot"></span>5+ năm thực chiến</div>
-      <h1 class="reveal">Tôi không chạy ads.<br>Tôi giải <span class="accent">bài toán<br>kinh doanh</span> bằng dữ liệu.</h1>
-      <p class="hero-desc reveal">
-        Giám đốc vận hành <strong>TRẠM Agency</strong> — đồng hành cùng <strong>250+ thương hiệu</strong> trong ngành digital marketing &amp; ecommerce tại Việt Nam. Tăng trưởng thực sự, không phải số đẹp trên dashboard.
-      </p>
-      <div class="hero-actions reveal">
-        <a href="#case-studies" class="btn-primary">Xem case studies</a>
-        <a href="#lien-he" class="btn-ghost">Liên hệ hợp tác <span class="arrow">→</span></a>
-      </div>
+    <div class="hero-tabs reveal">
+      <div class="hero-tab">Meta Verified</div>
+      <div class="hero-tab">Performance Ads</div>
+      <div class="hero-tab">Organic System</div>
+      <div class="hero-tab">KOL &amp; Livestream</div>
     </div>
+    <div class="hero-eyebrow reveal"><span class="label light">5+ năm thực chiến · HCMC</span></div>
+    <h1 data-split>Tôi không chạy ads. Tôi giải <span class="accent">bài toán kinh doanh</span> bằng dữ liệu.</h1>
+    <p class="hero-desc reveal">Giám đốc vận hành <strong>TRẠM Agency</strong> — đồng hành cùng <strong>250+ thương hiệu</strong> trong ngành digital marketing &amp; ecommerce tại Việt Nam. Tăng trưởng thực sự, không phải số đẹp trên dashboard.</p>
+    <div class="hero-actions reveal">
+      <a href="#case-studies" class="btn-primary">Xem case studies</a>
+      <a href="#lien-he" class="btn-ghost">Liên hệ hợp tác <span class="arrow">→</span></a>
+    </div>
+    <div class="hero-meta reveal"><span>EST. 2019</span><span>BASED IN HCMC</span><span>META BUSINESS PARTNER</span><span class="scrolltip">CUỘN XUỐNG ↓</span></div>
   </div>
 </div>
 
 <div class="stats-strip">
   <div class="stats-inner">
-    <div class="stat-item reveal"><div class="stat-num">250<span>+</span></div><div class="stat-label">Đối tác &amp; khách hàng</div></div>
-    <div class="stat-item reveal"><div class="stat-num">~1.2<span>tỉ</span></div><div class="stat-label">Ngân sách ads/tháng</div></div>
-    <div class="stat-item reveal"><div class="stat-num">80<span>tr</span></div><div class="stat-label">Traffic organic/tháng (đỉnh)</div></div>
-    <div class="stat-item reveal"><div class="stat-num">5<span>+</span></div><div class="stat-label">Năm kinh nghiệm thực chiến</div></div>
+    <div class="stat-item reveal"><div class="stat-num"><span class="count" data-to="250">0</span><span class="suf">+</span></div><div class="stat-label">ĐỐI TÁC &amp; KHÁCH HÀNG</div></div>
+    <div class="stat-item reveal"><div class="stat-num">~<span class="count" data-to="1.2" data-dec="1">0</span><span class="suf"> tỉ</span></div><div class="stat-label">NGÂN SÁCH ADS / THÁNG</div></div>
+    <div class="stat-item reveal"><div class="stat-num"><span class="count" data-to="80">0</span><span class="suf">tr</span></div><div class="stat-label">TRAFFIC ORGANIC / THÁNG (ĐỈNH)</div></div>
+    <div class="stat-item reveal"><div class="stat-num"><span class="count" data-to="5">0</span><span class="suf">+</span></div><div class="stat-label">NĂM KINH NGHIỆM THỰC CHIẾN</div></div>
   </div>
 </div>
+
+<div class="tmarq"><div class="tmarq-row"><div class="t">Performance Ads<span class="s">✦</span>Organic Growth<span class="s">✦</span>Data-Driven<span class="s">✦</span>Meta Partner<span class="s">✦</span>KOL &amp; Livestream<span class="s">✦</span></div><div class="t">Performance Ads<span class="s">✦</span>Organic Growth<span class="s">✦</span>Data-Driven<span class="s">✦</span>Meta Partner<span class="s">✦</span>KOL &amp; Livestream<span class="s">✦</span></div></div></div>
 
 <div class="partners-band">
   <div class="partners-head">
-    <div class="ph-label">Đối tác &amp; khách hàng</div>
+    <div class="label" style="justify-content:center;">Đối tác &amp; khách hàng</div>
     <div class="ph-title">250+ thương hiệu đã đồng hành</div>
   </div>
   <div class="marquee-wrap">
-    <div class="marquee">
-      <span class="logo-chip">FPT Education</span><span class="logo-chip">TOTO Vietnam</span><span class="logo-chip">Satori</span><span class="logo-chip">Shopee</span><span class="logo-chip">The 350F</span><span class="logo-chip">Vin Group</span><span class="logo-chip">Green SM</span><span class="logo-chip">Green Food</span><span class="logo-chip">Công An TP. HCM</span><span class="logo-chip">Sibbee</span><span class="logo-chip">Ý An</span><span class="logo-chip">BMS Edu</span><span class="logo-chip">Ther Gab</span><span class="logo-chip">The Forum</span><span class="logo-chip">Camona Food</span><span class="logo-chip">Miều Fashionista</span><span class="logo-chip">Học Bá HSK</span><span class="logo-chip">Migii HSK</span><span class="logo-chip">Pinky</span><span class="logo-chip">Zhong Ruan</span><span class="logo-chip">Nha khoa Phúc Nguyên</span><span class="logo-chip">Nha khoa Thăng Long</span><span class="logo-chip">Moreson</span><span class="logo-chip">Fly Up Resort</span><span class="logo-chip">Across Vietnam</span>
-      <span class="logo-chip">FPT Education</span><span class="logo-chip">TOTO Vietnam</span><span class="logo-chip">Satori</span><span class="logo-chip">Shopee</span><span class="logo-chip">The 350F</span><span class="logo-chip">Vin Group</span><span class="logo-chip">Green SM</span><span class="logo-chip">Green Food</span><span class="logo-chip">Công An TP. HCM</span><span class="logo-chip">Sibbee</span><span class="logo-chip">Ý An</span><span class="logo-chip">BMS Edu</span><span class="logo-chip">Ther Gab</span><span class="logo-chip">The Forum</span><span class="logo-chip">Camona Food</span><span class="logo-chip">Miều Fashionista</span><span class="logo-chip">Học Bá HSK</span><span class="logo-chip">Migii HSK</span><span class="logo-chip">Pinky</span><span class="logo-chip">Zhong Ruan</span><span class="logo-chip">Nha khoa Phúc Nguyên</span><span class="logo-chip">Nha khoa Thăng Long</span><span class="logo-chip">Moreson</span><span class="logo-chip">Fly Up Resort</span><span class="logo-chip">Across Vietnam</span>
-    </div>
+    <div class="marquee"><span class="logo-chip"><img src="https://tramagency.vn/img/clients/vgreen.svg" alt="V-Green" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/fpt-v2.svg" alt="FPT" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/shopee-hd.png" alt="Shopee" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/toto-hd.png" alt="TOTO" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/satori-hd.png" alt="Satori" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/350f-v2.png" alt="The 350F" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/bms-hd.png" alt="BMS" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/theforum-hd.png" alt="The Forum" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/camona-v2.png" alt="Camona Food" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/hocba-hd.png" alt="Học Bá" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/micii-hd.png" alt="Micii HSK" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/zizi.png" alt="Tiếng Trung ZiZi" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/greensm.svg" alt="Green SM" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/sibbee-v2.png" alt="Sibbee" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/yan-v2.png" alt="Ý An" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/thergab-hd.png" alt="Ther Gab" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/mieu-hd.png" alt="Miều" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/zr-v2.png" alt="Zhong Ruan" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/phucnguyen-hd.png" alt="Phúc Nguyên" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/moreson-hd.png" alt="Moreson" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/flyup-hd.png" alt="Fly Up Resort" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/tramchinese.png" alt="TRẠM Tiếng Trung" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/vgreen.svg" alt="V-Green" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/fpt-v2.svg" alt="FPT" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/shopee-hd.png" alt="Shopee" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/toto-hd.png" alt="TOTO" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/satori-hd.png" alt="Satori" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/350f-v2.png" alt="The 350F" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/bms-hd.png" alt="BMS" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/theforum-hd.png" alt="The Forum" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/camona-v2.png" alt="Camona Food" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/hocba-hd.png" alt="Học Bá" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/micii-hd.png" alt="Micii HSK" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/zizi.png" alt="Tiếng Trung ZiZi" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/greensm.svg" alt="Green SM" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/sibbee-v2.png" alt="Sibbee" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/yan-v2.png" alt="Ý An" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/thergab-hd.png" alt="Ther Gab" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/mieu-hd.png" alt="Miều" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/zr-v2.png" alt="Zhong Ruan" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/phucnguyen-hd.png" alt="Phúc Nguyên" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/moreson-hd.png" alt="Moreson" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/flyup-hd.png" alt="Fly Up Resort" loading="lazy"></span><span class="logo-chip"><img src="https://tramagency.vn/img/clients/tramchinese.png" alt="TRẠM Tiếng Trung" loading="lazy"></span></div>
   </div>
 </div>
 
-<section id="triet-ly" class="philosophy-bg">
+<section id="triet-ly" class="philo">
   <div class="section-inner">
-    <div class="section-eyebrow" style="color: var(--cyan);">Triết lý làm việc</div>
-    <div class="philosophy-quote reveal">Marketing không phải <em>chạy ADS</em> — mà là dùng dữ liệu để giải bài toán kinh doanh thật.</div>
-    <div class="philosophy-sub reveal">Không hứa hẹn số ảo. Không chạy campaign cho đẹp báo cáo.<br>Mỗi đồng ngân sách phải chứng minh được giá trị của nó.</div>
+    <div class="label reveal">Triết lý làm việc</div>
+    <div class="philo-quote reveal">Marketing không phải <em>chạy ADS</em> — mà là dùng dữ liệu để giải bài toán kinh doanh thật.</div>
+    <div class="philo-sub reveal">Không hứa hẹn số ảo. Không chạy campaign cho đẹp báo cáo. Mỗi đồng ngân sách phải chứng minh được giá trị của nó.</div>
   </div>
 </section>
 
 <section id="phuong-phap">
   <div class="section-inner">
-    <div class="section-eyebrow">Cách tôi làm việc</div>
-    <h2 class="section-title">Research → Strategy → Execution → Optimization</h2>
-    <p class="section-lead">Mỗi chiến dịch đều đi qua 4 bước, không rút gọn, không bỏ qua.</p>
+    <div class="section-head">
+      <div class="label reveal">Cách tôi làm việc</div>
+      <h2 class="section-title reveal">Research → Strategy →<br>Execution → Optimization.</h2>
+      <p class="section-lead reveal">Mỗi chiến dịch đều đi qua 4 bước, không rút gọn, không bỏ qua.</p>
+    </div>
     <div class="method-grid">
-      <div class="method-card reveal"><div class="method-num">01</div><div class="method-icon">🔍</div><h3>Research</h3><p>Insight thị trường, insight người dùng. Không có dữ liệu thì không có chiến lược.</p></div>
-      <div class="method-card reveal"><div class="method-num">02</div><div class="method-icon">🗺️</div><h3>Strategy</h3><p>Xây chiến lược &amp; media plan phù hợp với mục tiêu kinh doanh, không phải template có sẵn.</p></div>
-      <div class="method-card reveal"><div class="method-num">03</div><div class="method-icon">⚡</div><h3>Execution</h3><p>Triển khai đúng hướng, đúng nền tảng, đúng creative — rồi theo dõi liên tục.</p></div>
-      <div class="method-card reveal"><div class="method-num">04</div><div class="method-icon">📈</div><h3>Optimization</h3><p>Báo cáo minh bạch, cải tiến liên tục, scale khi đã có proof — không scale vì áp lực.</p></div>
+      <div class="method-card reveal"><div class="method-num">01</div><div class="method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Research</h3><p>Insight thị trường, insight người dùng. Không có dữ liệu thì không có chiến lược.</p></div>
+      <div class="method-card reveal"><div class="method-num">02</div><div class="method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg></div><h3>Strategy</h3><p>Xây chiến lược &amp; media plan phù hợp với mục tiêu kinh doanh, không phải template có sẵn.</p></div>
+      <div class="method-card reveal"><div class="method-num">03</div><div class="method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg></div><h3>Execution</h3><p>Triển khai đúng hướng, đúng nền tảng, đúng creative — rồi theo dõi liên tục.</p></div>
+      <div class="method-card reveal"><div class="method-num">04</div><div class="method-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></div><h3>Optimization</h3><p>Báo cáo minh bạch, cải tiến liên tục, scale khi đã có proof — không scale vì áp lực.</p></div>
     </div>
   </div>
 </section>
 
-<section id="case-studies" class="cases-section">
+<section id="case-studies" class="philo">
   <div class="section-inner">
-    <div class="section-eyebrow">Kết quả thực tế</div>
-    <h2 class="section-title">Case studies chọn lọc</h2>
-    <p class="section-lead">Con số thật, từ những chiến dịch tôi trực tiếp triển khai và chịu trách nhiệm.</p>
+    <div class="section-head">
+      <div class="label reveal">Kết quả thực tế</div>
+      <h2 class="section-title reveal">Case studies chọn lọc.</h2>
+      <p class="section-lead reveal">Con số thật, từ những chiến dịch tôi trực tiếp triển khai và chịu trách nhiệm.</p>
+    </div>
     <div class="cases-grid">
       <div class="case-card featured reveal">
         <div>
@@ -273,9 +355,9 @@
           <h3>Tôi Là Người Sài Gòn — Tăng trưởng 4x trong 3 tháng</h3>
           <p class="case-desc">Tiếp quản fanpage với ~20 triệu lượt xem/tháng. Xây dựng chiến lược nội dung organic, tối ưu phân phối theo thuật toán nền tảng. Sau 3 tháng vận hành, fanpage đạt đỉnh <strong>80 triệu lượt xem/tháng</strong> — tăng trưởng 4x mà không phát sinh chi phí quảng cáo.</p>
           <div class="case-metrics">
-            <div class="case-metric"><div class="m-num accent">80tr</div><div class="m-label">Traffic/tháng (đỉnh)</div></div>
-            <div class="case-metric"><div class="m-num">800K</div><div class="m-label">Người theo dõi</div></div>
-            <div class="case-metric"><div class="m-num">0đ</div><div class="m-label">Chi phí ads</div></div>
+            <div class="case-metric"><div class="m-num accent">80tr</div><div class="m-label">TRAFFIC/THÁNG (ĐỈNH)</div></div>
+            <div class="case-metric"><div class="m-num">800K</div><div class="m-label">NGƯỜI THEO DÕI</div></div>
+            <div class="case-metric"><div class="m-num">0đ</div><div class="m-label">CHI PHÍ ADS</div></div>
           </div>
         </div>
         <div class="case-visual">
@@ -292,9 +374,9 @@
         <h3>Hệ thống fanpage giáo dục</h3>
         <p class="case-desc">Xây dựng &amp; vận hành hệ thống fanpage tiếng Trung (TRẠM Tiếng Trung 300K, Study Account 200K, Study with Candy 90K...) đạt 45 triệu lượt xem/tháng từ traffic 100% organic, không phát sinh quảng cáo.</p>
         <div class="case-metrics">
-          <div class="case-metric"><div class="m-num accent">45tr</div><div class="m-label">Lượt xem/tháng</div></div>
-          <div class="case-metric"><div class="m-num">100%</div><div class="m-label">Organic</div></div>
-          <div class="case-metric"><div class="m-num">300K</div><div class="m-label">Follow (page lớn nhất)</div></div>
+          <div class="case-metric"><div class="m-num accent">45tr</div><div class="m-label">LƯỢT XEM/THÁNG</div></div>
+          <div class="case-metric"><div class="m-num">100%</div><div class="m-label">ORGANIC</div></div>
+          <div class="case-metric"><div class="m-num">300K</div><div class="m-label">FOLLOW (PAGE LỚN NHẤT)</div></div>
         </div>
       </div>
       <div class="case-card reveal">
@@ -302,89 +384,156 @@
         <h3>Trần An Official — Xây kênh từ 0</h3>
         <p class="case-desc">Cố vấn xây dựng concept &amp; chiến lược phân phối nội dung cho phù hợp với thuật toán TikTok. Trong 3 tháng đạt 10+ video triệu lượt xem và tăng 42K người theo dõi.</p>
         <div class="case-metrics">
-          <div class="case-metric"><div class="m-num accent">10+</div><div class="m-label">Video triệu view</div></div>
-          <div class="case-metric"><div class="m-num">42K</div><div class="m-label">Follow mới</div></div>
-          <div class="case-metric"><div class="m-num">3</div><div class="m-label">Tháng triển khai</div></div>
+          <div class="case-metric"><div class="m-num accent">10+</div><div class="m-label">VIDEO TRIỆU VIEW</div></div>
+          <div class="case-metric"><div class="m-num">42K</div><div class="m-label">FOLLOW MỚI</div></div>
+          <div class="case-metric"><div class="m-num">3</div><div class="m-label">THÁNG TRIỂN KHAI</div></div>
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="meta-partner" class="mp-section">
+  <div class="mp-inner">
+    <div class="mp-head reveal">
+      <div class="mp-verified">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Meta Business Partner</span>
+      </div>
+      <span class="mono" style="font-size:13px; color:rgba(255,255,255,0.5);">TRẠM Digital Agency</span>
+    </div>
+    <h2 class="mp-title reveal">Đối tác chính thức của Meta.</h2>
+    <p class="mp-lead reveal">Số liệu thực từ Meta Partnership Home — minh chứng cho quy mô và chất lượng vận hành quảng cáo mà TRẠM Agency đang quản lý trên nền tảng Meta.</p>
+    <div class="mp-grid">
+      <div class="mp-tile reveal"><div class="mp-num cyan">$<span class="count" data-to="506">0</span>K</div><div class="mp-label">TỔNG CHI TIÊU QUẢNG CÁO QUA META</div></div>
+      <div class="mp-tile reveal"><div class="mp-num"><span class="count" data-to="100">0</span>%</div><div class="mp-label">QUALIFYING SPEND (ĐẠT CHUẨN)</div></div>
+      <div class="mp-tile reveal"><div class="mp-num"><span class="count" data-to="99">0</span>%</div><div class="mp-label">QUALIFYING PLACEMENTS</div></div>
+      <div class="mp-tile reveal"><div class="mp-num"><span class="count" data-to="76">0</span></div><div class="mp-label">TRANG KHÁCH HÀNG HOẠT ĐỘNG</div></div>
+    </div>
+    <div class="mp-note">Nguồn: Meta Partnership Home · TRẠM Digital Agency. Số liệu cập nhật theo chu kỳ đánh giá của Meta.</div>
   </div>
 </section>
 
 <section id="nang-luc">
   <div class="section-inner">
-    <div class="section-eyebrow">Năng lực vận hành</div>
-    <h2 class="section-title">Đa nền tảng · Đa ngành hàng</h2>
-    <p class="section-lead">Quản lý ~1.2 tỉ ngân sách quảng cáo mỗi tháng trên nhiều nền tảng và ngành hàng khác nhau.</p>
-    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
+    <div class="section-head">
+      <div class="label reveal">Năng lực vận hành</div>
+      <h2 class="section-title reveal">Đa nền tảng · Đa ngành hàng.</h2>
+      <p class="section-lead reveal">Quản lý ~1.2 tỉ ngân sách quảng cáo mỗi tháng trên nhiều nền tảng và ngành hàng khác nhau.</p>
+    </div>
+    <div class="cols-2" style="display:grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
       <div class="reveal">
-        <div style="font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 18px;">Nền tảng</div>
+        <div class="sub-label">Nền tảng</div>
         <div class="industries" style="margin-bottom: 36px;">
           <span class="industry-chip">Meta Ads</span><span class="industry-chip">TikTok Ads</span><span class="industry-chip">Google Ads</span><span class="industry-chip">Shopee</span><span class="industry-chip">LinkedIn</span>
         </div>
-        <div style="font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 18px;">Ngành hàng</div>
+        <div class="sub-label">Ngành hàng</div>
         <div class="industries">
           <span class="industry-chip">Gia dụng</span><span class="industry-chip">Thời trang</span><span class="industry-chip">Thẩm mỹ viện</span><span class="industry-chip">Nha khoa</span><span class="industry-chip">Giáo dục</span><span class="industry-chip">F&amp;B</span><span class="industry-chip">Bất động sản</span>
         </div>
       </div>
       <div class="reveal" style="display:flex; flex-direction: column; gap: 20px;">
-        <div class="meta-badge">
-          <div class="badge-check">✓</div>
-          <div><div class="badge-text">Meta Business Partner</div><div class="badge-sub">Hỗ trợ ưu tiên · Tài khoản trust cao · Tiếp cận sớm tính năng mới</div></div>
-        </div>
-        <div style="background: var(--off-white); border: 1px solid var(--gray-300); border-radius: 14px; padding: 26px;">
-          <div style="font-size: 38px; font-weight: 900; color: var(--navy); letter-spacing: -0.03em; line-height: 1;">~1.2 tỉ<span style="color: var(--blue);">/tháng</span></div>
-          <div style="font-size: 14px; color: var(--text-soft); margin-top: 8px;">Ngân sách quảng cáo trực tiếp vận hành, chưa gồm ngân sách triển khai trên tài khoản của khách hàng.</div>
-        </div>
+        <div class="stat-box"><div class="sb-num">~1.2 tỉ<span>/tháng</span></div><div class="sb-txt">Ngân sách quảng cáo trực tiếp vận hành, chưa gồm ngân sách triển khai trên tài khoản của khách hàng.</div></div>
+        <div class="stat-box"><div class="sb-num">250<span>+</span></div><div class="sb-txt">Đối tác &amp; khách hàng đã đồng hành qua nhiều ngành hàng và nền tảng khác nhau.</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="dich-vu" class="cases-section">
+<section id="dich-vu" class="philo">
   <div class="section-inner">
-    <div class="section-eyebrow">Tôi có thể giúp gì</div>
-    <h2 class="section-title">Dịch vụ</h2>
-    <p class="section-lead">Không nhận tất cả mọi thứ. Chỉ làm những gì tôi thực sự chịu trách nhiệm được kết quả.</p>
+    <div class="section-head">
+      <div class="label reveal">Tôi có thể giúp gì</div>
+      <h2 class="section-title reveal">Dịch vụ.</h2>
+      <p class="section-lead reveal">Không nhận tất cả mọi thứ. Chỉ làm những gì tôi thực sự chịu trách nhiệm được kết quả.</p>
+    </div>
     <div class="services-grid">
-      <div class="service-card reveal"><div class="service-icon">📊</div><h3>Performance Ads</h3><p>Meta, TikTok, Google Ads — triển khai, tối ưu, báo cáo minh bạch. Quản lý ngân sách từ vài chục triệu đến 1.2 tỉ/tháng.</p></div>
-      <div class="service-card reveal"><div class="service-icon">🧠</div><h3>Marketing Strategy</h3><p>Xây chiến lược từ insight đến media plan. Phù hợp cho thương hiệu muốn scale đúng cách, không scale vì áp lực thị trường.</p></div>
-      <div class="service-card reveal"><div class="service-icon">📱</div><h3>Organic Content System</h3><p>Xây hệ thống nội dung organic bền vững trên Facebook, TikTok. Đã chứng minh với 45tr+ lượt xem/tháng không cần ads.</p></div>
-      <div class="service-card reveal"><div class="service-icon">🎯</div><h3>KOL &amp; Livestream</h3><p>Tư vấn chiến lược, xây kịch bản, vận hành quảng cáo hỗ trợ KOL. Có kinh nghiệm với KOL triệu follow trên nhiều nền tảng.</p></div>
-      <div class="service-card reveal"><div class="service-icon">🏢</div><h3>Agency Partnership</h3><p>TRẠM Agency — đội ngũ vận hành đa kênh cho doanh nghiệp vừa và lớn, qua nhiều ngành hàng khác nhau.</p></div>
-      <div class="service-card reveal"><div class="service-icon">💡</div><h3>Tư vấn cá nhân</h3><p>Cho marketer, founder muốn hiểu sâu hơn về paid media và xây hệ thống marketing bền vững cho doanh nghiệp Việt.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="15"/></svg></div><h3>Performance Ads</h3><p>Meta, TikTok, Google Ads — triển khai, tối ưu, báo cáo minh bạch. Quản lý ngân sách từ vài chục triệu đến 1.2 tỉ/tháng.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><h3>Marketing Strategy</h3><p>Xây chiến lược từ insight đến media plan. Phù hợp cho thương hiệu muốn scale đúng cách, không scale vì áp lực thị trường.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg></div><h3>Organic Content System</h3><p>Xây hệ thống nội dung organic bền vững trên Facebook, TikTok. Đã chứng minh với 45tr+ lượt xem/tháng không cần ads.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg></div><h3>KOL &amp; Livestream</h3><p>Tư vấn chiến lược, xây kịch bản, vận hành quảng cáo hỗ trợ KOL. Có kinh nghiệm với KOL triệu follow trên nhiều nền tảng.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></div><h3>Agency Partnership</h3><p>TRẠM Agency — đội ngũ vận hành đa kênh cho doanh nghiệp vừa và lớn, qua nhiều ngành hàng khác nhau.</p></div>
+      <div class="service-card reveal"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.5.5 1 1.3 1 2.3h6c0-1 .5-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg></div><h3>Tư vấn cá nhân</h3><p>Cho marketer, founder muốn hiểu sâu hơn về paid media và xây hệ thống marketing bền vững cho doanh nghiệp Việt.</p></div>
     </div>
   </div>
 </section>
 
 <div class="cta-section" id="lien-he">
-  <div class="section-eyebrow" style="color: var(--cyan);">Làm việc cùng nhau</div>
-  <h2>Bài toán của bạn<br>là gì?</h2>
+  <div class="cta-prism"></div>
+  <div class="cta-label"><span class="label light">Làm việc cùng nhau</span></div>
+  <h2 class="cta-big">Bài toán của<br>bạn là gì?</h2>
   <p>Tôi không nhận dự án để cho đẹp portfolio. Tôi nhận để ra kết quả. Nếu bạn đang cần một người chịu trách nhiệm thật sự — hãy nói chuyện.</p>
   <div class="cta-contact">
-    <a href="mailto:cuongpham.contact@gmail.com" class="btn-primary-light">✉ cuongpham.contact@gmail.com</a>
-    <a href="https://duycuongpham.my.canva.site/portfolio2026" class="btn-ghost-light">Xem portfolio đầy đủ</a>
+    <a href="mailto:cuongpham.contact@gmail.com" class="btn-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;margin-right:8px;"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>cuongpham.contact@gmail.com</a>
+    <a href="https://duycuongpham.my.canva.site/portfolio2026" class="btn-outline">Xem portfolio đầy đủ</a>
   </div>
 </div>
 
 <footer>
-  <p>© 2026 Phạm Duy Cường · phamduycuong.com</p>
-  <p>TRẠM Agency — Digital Media &amp; Education · Ho Chi Minh City, Việt Nam</p>
+  <div class="footer-inner">
+    <div class="footer-big">PHẠM DUY CƯỜNG®</div>
+    <div class="footer-row">
+      <p><span class="f-name">TRẠM Agency</span> — Digital Media &amp; Education<br>Ho Chi Minh City, Việt Nam</p>
+      <p>© 2026 · phamduycuong.com<br>Marketer thực chiến · Meta Business Partner</p>
+    </div>
+  </div>
 </footer>
 
 <script>
   const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 20); });
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20));
+
+  // mouse parallax on hero prism
+  const prism = document.getElementById('prism');
+  addEventListener('mousemove', e => {
+    if (!prism) return;
+    const x = (e.clientX / innerWidth - 0.5), y = (e.clientY / innerHeight - 0.5);
+    prism.style.transform = `translate(${x*40}px, ${y*30}px) rotate(${x*6}deg)`;
+  });
+
+  // count-up
+  function countUp(el){
+    const to = parseFloat(el.dataset.to), dec = parseInt(el.dataset.dec||'0');
+    const dur = 1400, t0 = performance.now();
+    function tick(t){
+      const p = Math.min((t-t0)/dur, 1);
+      const e = 1-Math.pow(1-p,3);
+      el.textContent = (to*e).toFixed(dec);
+      if(p<1) requestAnimationFrame(tick); else el.textContent = to.toFixed(dec);
+    }
+    requestAnimationFrame(tick);
+  }
+
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
         e.target.classList.add('show');
-        e.target.querySelectorAll('.mini-bar-fill').forEach(bar => { bar.style.width = bar.dataset.width + '%'; });
+        e.target.querySelectorAll('.mini-bar-fill').forEach(b => b.style.width = b.dataset.width + '%');
+        e.target.querySelectorAll('.count').forEach(c => { if(!c.dataset.done){ c.dataset.done='1'; countUp(c);} });
         io.unobserve(e.target);
       }
     });
   }, { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4 * 0.08) + 's'; io.observe(el); });
+
+  // progress bar
+  addEventListener('scroll', () => { const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1); const el=document.getElementById('progress'); if(el) el.style.width=(p*100)+'%'; });
+  // custom cursor + magnetic grow
+  (function(){ const ring=document.querySelector('.cur'), dot=document.querySelector('.cur-d'); if(!ring||matchMedia('(hover:none)').matches) return;
+    let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+    addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY; dot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;});
+    (function loop(){ rx+=(mx-rx)*.2; ry+=(my-ry)*.2; ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
+    document.querySelectorAll('a,button,.logo-chip,.industry-chip,.method-card,.service-card,.mp-tile').forEach(el=>{ el.addEventListener('mouseenter',()=>ring.classList.add('big')); el.addEventListener('mouseleave',()=>ring.classList.remove('big')); });
+  })();
+  // hero word split + focus-in
+  document.querySelectorAll('[data-split]').forEach(h=>{ const out=document.createDocumentFragment();
+    [...h.childNodes].forEach(n=>{ const cls=n.nodeType===1?(' '+n.className):''; (n.textContent||'').split(/(\s+)/).forEach(tok=>{ if(!tok) return; if(/^\s+$/.test(tok)){out.appendChild(document.createTextNode(tok));} else{const s=document.createElement('span');s.className=('w'+cls).trim();s.textContent=tok;out.appendChild(s);} }); });
+    h.innerHTML=''; h.appendChild(out); });
+  const wio=new IntersectionObserver(es=>{es.forEach(e=>{ if(e.isIntersecting){ [...e.target.querySelectorAll('.w')].forEach((w,i)=>w.style.transitionDelay=(i*0.05)+'s'); e.target.classList.add('show-words'); wio.unobserve(e.target);} })},{threshold:.25});
+  document.querySelectorAll('[data-split]').forEach(h=>wio.observe(h));
+
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4 * 0.07) + 's'; io.observe(el); });
+  // stat items & mp tiles may not all be .reveal wrappers for counts — ensure counts animate
+  document.querySelectorAll('.count').forEach(c => { const w = c.closest('.reveal'); if(!w){ io.observe(c.parentElement); } });
 </script>
 </body>
 </html>
