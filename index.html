@@ -295,6 +295,24 @@
   .hp-stat-l { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--ink-soft); margin-top:5px; letter-spacing:0.04em; }
   @media (max-width: 900px){ .hero-photo { max-width: 470px; } .hp-stat { left:-14px; } }
   @media (max-width: 480px){ .hp-stat { padding:11px 14px; left:-8px; } .hp-stat-n{font-size:24px;} .hp-cap-t{font-size:18px;} }
+
+  .hero-photo { transition: transform .3s ease-out; transform-style: preserve-3d; }
+  @keyframes floaty { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-9px); } }
+  .hp-frame { animation: floaty 6.5s ease-in-out infinite; }
+  .hp-frame::after { content:''; position:absolute; inset:0; z-index:3; pointer-events:none; background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.16) 48%, transparent 64%); transform: translateX(-125%); transition: transform 1s ease; }
+  .hero-photo:hover .hp-frame::after { transform: translateX(125%); }
+  .hp-stat { animation: floaty 6.5s ease-in-out infinite; animation-delay: -3.2s; }
+  @media (max-width: 900px){
+    .hero-photo { order: -1; width: 100%; max-width: 440px; margin: 0 auto 12px; }
+    .hero-content h1 { font-size: clamp(30px, 8vw, 46px); }
+  }
+  @media (max-width: 600px){
+    .hp-stat { display: none; }
+    .hp-accent { display: none; }
+    .hp-cap-t { font-size: 18px; }
+    .hp-cap-s { font-size: 10px; }
+    .hp-badge { font-size: 11px; padding: 7px 12px; }
+  }
 </style>
 </head>
 <body>
@@ -586,8 +604,8 @@
     c.addEventListener('mouseleave',()=>c.style.transform='');
   });
   // hero 3D parallax tilt with mouse
-  (function(){const hw=document.querySelector('.hero-wrap'),he=document.querySelector('.hero'); if(!hw||!he||matchMedia('(hover:none)').matches)return;
-    hw.addEventListener('mousemove',e=>{const r=hw.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;he.style.transform=`rotateY(${(x*5).toFixed(2)}deg) rotateX(${(-y*4).toFixed(2)}deg)`;});
+  (function(){const hw=document.querySelector('.hero-wrap'),he=document.querySelector('.hero-photo'); if(!hw||!he||matchMedia('(hover:none)').matches)return;
+    hw.addEventListener('mousemove',e=>{const r=hw.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;he.style.transform=`perspective(1100px) rotateY(${(x*7).toFixed(2)}deg) rotateX(${(-y*6).toFixed(2)}deg)`;});
     hw.addEventListener('mouseleave',()=>he.style.transform='');
   })();
 
