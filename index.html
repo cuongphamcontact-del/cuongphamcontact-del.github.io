@@ -278,6 +278,23 @@
   .hero-photo { position: relative; }
   .hero-photo img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 30px 70px rgba(0,0,0,0.55); display: block; }
   @media (max-width: 900px){ .hero { grid-template-columns: 1fr !important; gap: 36px; } .hero-photo { max-width: 440px; } }
+
+  .hero-photo { position: relative; }
+  .hp-frame { position: relative; z-index: 1; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 40px 80px rgba(0,0,0,0.6); }
+  .hp-frame img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+  .hp-grad { position: absolute; left:0; right:0; bottom:0; height: 50%; background: linear-gradient(to top, rgba(8,8,10,0.94), rgba(8,8,10,0.25) 60%, transparent); pointer-events:none; }
+  .hp-accent { position: absolute; right: -16px; bottom: -16px; width: 60%; height: 56%; border: 1.5px solid rgba(237,74,34,0.55); border-radius: 22px; z-index: 0; }
+  .hp-badge { position: absolute; top: 16px; left: 16px; display:inline-flex; align-items:center; gap:8px; background: rgba(11,11,11,0.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:12px; font-weight:600; padding:8px 14px; border-radius:40px; }
+  .hp-badge svg { width:15px; height:15px; color: var(--blue); }
+  .hp-cap { position:absolute; left:20px; right:20px; bottom:18px; }
+  .hp-cap-t { display:block; color:#fff; font-weight:800; font-size:21px; letter-spacing:-0.02em; }
+  .hp-cap-s { display:block; font-family:'JetBrains Mono',monospace; font-size:11px; color:rgba(255,255,255,0.72); margin-top:5px; }
+  .hp-stat { position:absolute; left:-26px; bottom:120px; z-index:2; background: var(--cream); border-radius:14px; padding:14px 18px; box-shadow:0 20px 44px rgba(0,0,0,0.45); }
+  .hp-stat-n { font-size:30px; font-weight:800; color:var(--ink); letter-spacing:-0.03em; line-height:1; }
+  .hp-stat-n span { color: var(--red); }
+  .hp-stat-l { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--ink-soft); margin-top:5px; letter-spacing:0.04em; }
+  @media (max-width: 900px){ .hero-photo { max-width: 470px; } .hp-stat { left:-14px; } }
+  @media (max-width: 480px){ .hp-stat { padding:11px 14px; left:-8px; } .hp-stat-n{font-size:24px;} .hp-cap-t{font-size:18px;} }
 </style>
 </head>
 <body>
@@ -312,7 +329,16 @@
     </div>
     <div class="hero-meta reveal"><span>EST. 2019</span><span>BASED IN HCMC</span><span>META BUSINESS PARTNER</span><span class="scrolltip">CUỘN XUỐNG ↓</span></div>
     </div>
-    <div class="hero-photo reveal"><img src="me.jpg" alt="Phạm Duy Cường — FPT Education"></div>
+    <div class="hero-photo reveal">
+      <div class="hp-accent"></div>
+      <div class="hp-frame">
+        <img src="me.jpg" alt="Phạm Duy Cường — FPT Education">
+        <div class="hp-grad"></div>
+        <div class="hp-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Meta Business Partner</div>
+        <div class="hp-cap"><span class="hp-cap-t">Phạm Duy Cường</span><span class="hp-cap-s">Founder · TRẠM Agency — tại FPT Education</span></div>
+      </div>
+      <div class="hp-stat"><div class="hp-stat-n">250<span>+</span></div><div class="hp-stat-l">THƯƠNG HIỆU ĐỒNG HÀNH</div></div>
+    </div>
   </div>
 </div>
 
